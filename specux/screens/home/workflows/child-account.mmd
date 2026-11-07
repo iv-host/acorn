@@ -1,0 +1,15 @@
+---
+Child views the current allowance balance and shared transaction history in a read-only account view. Appearance follows the system preference; there is no in-app theme control.
+---
+flowchart TD
+    childStart(["Child"]) --> openAccount["Open account"]
+    openAccount --> loadAccount["Request persisted balance and activity"]
+    loadAccount -->|Has transactions, non-negative balance| childDashboard["View your allowance and transactions"]
+    loadAccount -->|No transactions| childEmptyAccount["View empty account ($0.00)"]
+    loadAccount -->|Negative balance| childNegativeBalance["View negative balance and transactions"]
+    loadAccount -->|Failure| loadError["Show persistent load error"]
+    loadError -->|Refresh page| openAccount
+    click childDashboard href "specux://screen/home/screen.yml?state=son-view"
+    click childEmptyAccount href "specux://screen/home/screen.yml?state=child-empty-account"
+    click childNegativeBalance href "specux://screen/home/screen.yml?state=child-negative-balance"
+    click loadError href "specux://screen/home/screen.yml?state=child-load-error"

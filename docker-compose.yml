@@ -1,0 +1,32 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD before starting Keycloak}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - ./keycloak/allowance-realm.json:/opt/keycloak/data/import/allowance-realm.json:ro
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - keycloak
+    environment:
+      ALLOWANCE_DATA_FILE: /var/lib/allowance/allowance-ledger.json
+      ALLOWANCE_OIDC_ISSUER_URI: http://localhost:8180/realms/allowance
+      ALLOWANCE_OIDC_JWK_SET_URI: http://keycloak:8080/realms/allowance/protocol/openid-connect/certs
+      ALLOWANCE_OIDC_AUDIENCE: allowance-api
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - allowance-data:/var/lib/allowance
+
+volumes:
+  allowance-data:

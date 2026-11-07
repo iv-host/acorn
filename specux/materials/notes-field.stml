@@ -1,0 +1,16 @@
+---
+id: notes-field
+name: Notes field
+description: A multiline visual field for the required note on an account transaction.
+type: text-field
+attributes:
+  hint:
+    type: string
+    default: Add a note (required)
+    overridable: true
+  color:
+    type: string
+    default: "var(--theme-placeholder)"
+    overridable: true
+---
+<div style="display:flex;align-items:flex-start;width:100%;height:100%;box-sizing:border-box;padding:14px 16px;background:var(--theme-surface);border:1px solid var(--theme-field-border);border-radius:11px;color:${attributes.color};font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:400;line-height:1.4;">${attributes.hint}</div>

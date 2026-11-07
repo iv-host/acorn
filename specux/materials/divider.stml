@@ -1,0 +1,12 @@
+---
+id: divider
+name: Divider
+description: A subtle horizontal rule for separating activity rows.
+type: divider
+attributes:
+  color:
+    type: string
+    default: "var(--theme-border-subtle)"
+    overridable: true
+---
+<div style="width:100%;height:100%;box-sizing:border-box;border-top:1px solid ${attributes.color};"></div>

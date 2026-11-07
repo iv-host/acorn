@@ -1,0 +1,1087 @@
+name: Allowance account
+description: Parent and child views of a shared allowance balance and its transaction history.
+spec: screens/home/specs/screen.md
+layers:
+  - id: base
+    name: Base
+materials:
+  - id: page-background
+    src: materials/surface.stml
+    attributes:
+      background: "var(--theme-background)"
+      borderColor: transparent
+      radius: 0px
+      shadow: none
+    position:
+      x: 0
+      y: 0
+    size:
+      width: 1280
+      height: 820
+    layer: base
+  - id: account-header
+    type: group
+    position:
+      x: 64
+      y: 36
+    size:
+      width: 1152
+      height: 116
+    layer: base
+    children:
+      - id: brand-mark
+        src: materials/surface.stml
+        attributes:
+          background: "var(--theme-accent)"
+          borderColor: transparent
+          radius: 14px
+          shadow: none
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 44
+          height: 44
+      - id: brand-initial
+        src: materials/label.stml
+        attributes:
+          text: a
+          color: "var(--theme-ink)"
+          fontSize: 22px
+          fontWeight: 700
+          textAlign: center
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 44
+          height: 44
+      - id: brand-name
+        src: materials/label.stml
+        attributes:
+          text: acorn
+          color: "var(--theme-ink)"
+          fontSize: 22px
+          fontWeight: 700
+        position:
+          x: 58
+          y: 0
+        size:
+          width: 140
+          height: 44
+      - id: parent-role-chip
+        src: materials/button.stml
+        attributes:
+          text: PARENT VIEW
+          color: "var(--theme-accent-ink)"
+          background: "var(--theme-accent-soft)"
+          borderColor: transparent
+          radius: 20px
+          fontSize: 12px
+          fontWeight: 700
+        position:
+          x: 954
+          y: 2
+        size:
+          width: 198
+          height: 40
+      - id: screen-title
+        src: materials/label.stml
+        attributes:
+          text: Allowance account
+          color: "var(--theme-ink)"
+          fontSize: 28px
+          fontWeight: 700
+        position:
+          x: 0
+          y: 58
+        size:
+          width: 520
+          height: 36
+      - id: screen-subtitle
+        src: materials/label.stml
+        attributes:
+          text: A shared account for growing independence.
+          color: "var(--theme-muted)"
+          fontSize: 15px
+        position:
+          x: 0
+          y: 96
+        size:
+          width: 520
+          height: 24
+  - id: balance-card
+    type: group
+    position:
+      x: 64
+      y: 178
+    size:
+      width: 510
+      height: 330
+    layer: base
+    children:
+      - id: balance-card-surface
+        src: materials/surface.stml
+        attributes:
+          background: "var(--theme-balance)"
+          borderColor: "var(--theme-balance)"
+          radius: 24px
+          shadow: "var(--theme-shadow-balance)"
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 510
+          height: 330
+      - id: balance-kicker
+        src: materials/label.stml
+        attributes:
+          text: ACCOUNT BALANCE
+          color: "var(--theme-balance-muted)"
+          fontSize: 12px
+          fontWeight: 700
+        position:
+          x: 32
+          y: 25
+        size:
+          width: 250
+          height: 24
+      - id: balance-title
+        src: materials/label.stml
+        attributes:
+          text: Your child's balance
+          color: "var(--theme-balance-foreground)"
+          fontSize: 18px
+          fontWeight: 500
+        position:
+          x: 32
+          y: 55
+        size:
+          width: 420
+          height: 28
+      - id: account-balance
+        src: materials/label.stml
+        attributes:
+          text: "$248.50"
+          color: "var(--theme-balance-foreground)"
+          fontSize: 58px
+          fontWeight: 700
+        position:
+          x: 29
+          y: 88
+        size:
+          width: 420
+          height: 78
+      - id: balance-caption
+        src: materials/label.stml
+        attributes:
+          text: Current balance
+          color: "var(--theme-balance-muted)"
+          fontSize: 14px
+        position:
+          x: 32
+          y: 165
+        size:
+          width: 280
+          height: 24
+      - id: parent-add
+        src: materials/button.stml
+        attributes:
+          text: Add money
+          color: "var(--theme-on-accent)"
+          background: "var(--theme-accent)"
+          borderColor: "var(--theme-accent)"
+          radius: 12px
+          fontSize: 15px
+          fontWeight: 700
+        position:
+          x: 32
+          y: 230
+        size:
+          width: 182
+          height: 52
+      - id: parent-withdraw
+        src: materials/button.stml
+        attributes:
+          text: Withdraw
+          color: "var(--theme-balance-foreground)"
+          background: "var(--theme-balance-action-bg)"
+          borderColor: "var(--theme-balance-action-border)"
+          radius: 12px
+          fontSize: 15px
+          fontWeight: 600
+        position:
+          x: 230
+          y: 230
+        size:
+          width: 182
+          height: 52
+      - id: child-read-only-note
+        src: materials/label.stml
+        attributes:
+          text: Need money? Ask your parent in person.
+          color: "var(--theme-balance-note)"
+          fontSize: 14px
+          fontWeight: 500
+        position:
+          x: 32
+          y: 230
+        size:
+          width: 430
+          height: 52
+        visible: false
+  - id: activity-card
+    type: group
+    position:
+      x: 602
+      y: 178
+    size:
+      width: 614
+      height: 492
+    layer: base
+    children:
+      - id: activity-surface
+        src: materials/surface.stml
+        attributes:
+          background: "var(--theme-surface)"
+          borderColor: "var(--theme-border)"
+          radius: 24px
+          shadow: "var(--theme-shadow-card)"
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 614
+          height: 492
+      - id: activity-title
+        src: materials/label.stml
+        attributes:
+          text: Recent activity
+          color: "var(--theme-ink)"
+          fontSize: 21px
+          fontWeight: 700
+        position:
+          x: 28
+          y: 20
+        size:
+          width: 350
+          height: 34
+      - id: activity-subtitle
+        src: materials/label.stml
+        attributes:
+          text: Deposits, withdrawals, and notes
+          color: "var(--theme-muted)"
+          fontSize: 14px
+        position:
+          x: 28
+          y: 55
+        size:
+          width: 350
+          height: 24
+      - id: activity-rule
+        src: materials/divider.stml
+        attributes:
+          color: "var(--theme-border-subtle)"
+        position:
+          x: 28
+          y: 94
+        size:
+          width: 558
+          height: 24
+      - id: transaction-allowance
+        src: materials/label.stml
+        attributes:
+          text: Grade reward
+          color: "var(--theme-transaction-ink)"
+          fontSize: 15px
+          fontWeight: 600
+        position:
+          x: 28
+          y: 109
+        size:
+          width: 350
+          height: 24
+      - id: transaction-allowance-date
+        src: materials/label.stml
+        attributes:
+          text: Today, 9:00 AM
+          color: "var(--theme-muted-strong)"
+          fontSize: 13px
+        position:
+          x: 28
+          y: 135
+        size:
+          width: 350
+          height: 24
+      - id: transaction-allowance-amount
+        src: materials/label.stml
+        attributes:
+          text: "+$20.00"
+          color: "var(--theme-positive)"
+          fontSize: 15px
+          fontWeight: 700
+          textAlign: right
+        position:
+          x: 390
+          y: 117
+        size:
+          width: 108
+          height: 26
+      - id: edit-transaction-allowance
+        src: materials/button.stml
+        attributes:
+          text: Edit
+          color: "var(--theme-ink-secondary)"
+          background: "var(--theme-surface-muted)"
+          borderColor: "var(--theme-border)"
+          radius: 8px
+          fontSize: 12px
+          fontWeight: 600
+        position:
+          x: 508
+          y: 135
+        size:
+          width: 78
+          height: 24
+      - id: activity-rule-one
+        src: materials/divider.stml
+        attributes:
+          color: "var(--theme-border-subtle)"
+        position:
+          x: 28
+          y: 169
+        size:
+          width: 558
+          height: 24
+      - id: transaction-art-supplies
+        src: materials/label.stml
+        attributes:
+          text: Art supplies
+          color: "var(--theme-transaction-ink)"
+          fontSize: 15px
+          fontWeight: 600
+        position:
+          x: 28
+          y: 184
+        size:
+          width: 350
+          height: 24
+      - id: transaction-art-supplies-date
+        src: materials/label.stml
+        attributes:
+          text: Yesterday
+          color: "var(--theme-muted-strong)"
+          fontSize: 13px
+        position:
+          x: 28
+          y: 210
+        size:
+          width: 350
+          height: 24
+      - id: transaction-art-supplies-amount
+        src: materials/label.stml
+        attributes:
+          text: "-$12.50"
+          color: "var(--theme-transaction-ink)"
+          fontSize: 15px
+          fontWeight: 700
+          textAlign: right
+        position:
+          x: 390
+          y: 192
+        size:
+          width: 108
+          height: 26
+      - id: edit-transaction-art-supplies
+        src: materials/button.stml
+        attributes:
+          text: Edit
+          color: "var(--theme-ink-secondary)"
+          background: "var(--theme-surface-muted)"
+          borderColor: "var(--theme-border)"
+          radius: 8px
+          fontSize: 12px
+          fontWeight: 600
+        position:
+          x: 508
+          y: 210
+        size:
+          width: 78
+          height: 24
+      - id: activity-rule-two
+        src: materials/divider.stml
+        attributes:
+          color: "var(--theme-border-subtle)"
+        position:
+          x: 28
+          y: 236
+        size:
+          width: 558
+          height: 24
+      - id: transaction-chore
+        src: materials/label.stml
+        attributes:
+          text: Chore reward
+          color: "var(--theme-transaction-ink)"
+          fontSize: 15px
+          fontWeight: 600
+        position:
+          x: 28
+          y: 251
+        size:
+          width: 350
+          height: 24
+      - id: transaction-chore-date
+        src: materials/label.stml
+        attributes:
+          text: Oct 28
+          color: "var(--theme-muted-strong)"
+          fontSize: 13px
+        position:
+          x: 28
+          y: 277
+        size:
+          width: 350
+          height: 24
+      - id: transaction-chore-amount
+        src: materials/label.stml
+        attributes:
+          text: "+$8.00"
+          color: "var(--theme-positive)"
+          fontSize: 15px
+          fontWeight: 700
+          textAlign: right
+        position:
+          x: 390
+          y: 259
+        size:
+          width: 108
+          height: 26
+      - id: edit-transaction-chore
+        src: materials/button.stml
+        attributes:
+          text: Edit
+          color: "var(--theme-ink-secondary)"
+          background: "var(--theme-surface-muted)"
+          borderColor: "var(--theme-border)"
+          radius: 8px
+          fontSize: 12px
+          fontWeight: 600
+        position:
+          x: 508
+          y: 277
+        size:
+          width: 78
+          height: 24
+      - id: activity-rule-three
+        src: materials/divider.stml
+        attributes:
+          color: "var(--theme-border-subtle)"
+        position:
+          x: 28
+          y: 303
+        size:
+          width: 558
+          height: 24
+      - id: transaction-book-fair
+        src: materials/label.stml
+        attributes:
+          text: Book fair
+          color: "var(--theme-transaction-ink)"
+          fontSize: 15px
+          fontWeight: 600
+        position:
+          x: 28
+          y: 318
+        size:
+          width: 350
+          height: 24
+      - id: transaction-book-fair-date
+        src: materials/label.stml
+        attributes:
+          text: Oct 26
+          color: "var(--theme-muted-strong)"
+          fontSize: 13px
+        position:
+          x: 28
+          y: 344
+        size:
+          width: 350
+          height: 24
+      - id: transaction-book-fair-amount
+        src: materials/label.stml
+        attributes:
+          text: "-$6.25"
+          color: "var(--theme-transaction-ink)"
+          fontSize: 15px
+          fontWeight: 700
+          textAlign: right
+        position:
+          x: 390
+          y: 326
+        size:
+          width: 108
+          height: 26
+      - id: edit-transaction-book-fair
+        src: materials/button.stml
+        attributes:
+          text: Edit
+          color: "var(--theme-ink-secondary)"
+          background: "var(--theme-surface-muted)"
+          borderColor: "var(--theme-border)"
+          radius: 8px
+          fontSize: 12px
+          fontWeight: 600
+        position:
+          x: 508
+          y: 344
+        size:
+          width: 78
+          height: 24
+      - id: activity-footnote
+        src: materials/label.stml
+        attributes:
+          text: Every account change is part of the shared history.
+          color: "var(--theme-muted-strong)"
+          fontSize: 13px
+        position:
+          x: 28
+          y: 431
+        size:
+          width: 558
+          height: 24
+  - id: page-footnote
+    src: materials/label.stml
+    attributes:
+      text: Sample account activity for the allowance dashboard.
+      color: "var(--theme-faint)"
+      fontSize: 12px
+    position:
+      x: 64
+      y: 735
+    size:
+      width: 560
+      height: 24
+    layer: base
+  - id: modal-overlay
+    src: materials/surface.stml
+    attributes:
+      background: "var(--theme-overlay)"
+      borderColor: transparent
+      radius: 0px
+      shadow: none
+    position:
+      x: 0
+      y: 0
+    size:
+      width: 1280
+      height: 820
+    visible: false
+    layer: base
+  - id: dialog-panel
+    type: group
+    position:
+      x: 390
+      y: 214
+    size:
+      width: 500
+      height: 392
+    visible: false
+    layer: base
+    children:
+      - id: dialog-surface
+        src: materials/surface.stml
+        attributes:
+          background: "var(--theme-surface)"
+          borderColor: "var(--theme-border)"
+          radius: 22px
+          shadow: "var(--theme-shadow-dialog)"
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 500
+          height: 392
+      - id: dialog-title
+        src: materials/label.stml
+        attributes:
+          text: Add money
+          color: "var(--theme-ink)"
+          fontSize: 22px
+          fontWeight: 700
+        position:
+          x: 32
+          y: 22
+        size:
+          width: 436
+          height: 34
+      - id: dialog-description
+        src: materials/label.stml
+        attributes:
+          text: Add funds to the allowance account.
+          color: "var(--theme-muted)"
+          fontSize: 14px
+        position:
+          x: 32
+          y: 57
+        size:
+          width: 436
+          height: 48
+      - id: dialog-amount-label
+        src: materials/label.stml
+        attributes:
+          text: Amount
+          color: "var(--theme-ink-secondary)"
+          fontSize: 13px
+          fontWeight: 600
+        position:
+          x: 32
+          y: 108
+        size:
+          width: 436
+          height: 24
+      - id: dialog-amount-field
+        src: materials/text-field.stml
+        attributes:
+          prefix: "$"
+          hint: "0.00"
+        position:
+          x: 32
+          y: 134
+        size:
+          width: 436
+          height: 54
+      - id: dialog-notes-label
+        src: materials/label.stml
+        attributes:
+          text: Notes (required)
+          color: "var(--theme-ink-secondary)"
+          fontSize: 13px
+          fontWeight: 600
+        position:
+          x: 32
+          y: 198
+        size:
+          width: 436
+          height: 24
+      - id: dialog-notes-field
+        src: materials/notes-field.stml
+        attributes:
+          hint: Add a note (required)
+        position:
+          x: 32
+          y: 224
+        size:
+          width: 436
+          height: 78
+      - id: dialog-cancel
+        src: materials/button.stml
+        attributes:
+          text: Cancel
+          color: "var(--theme-ink-secondary)"
+          background: "var(--theme-surface-muted)"
+          borderColor: "var(--theme-border)"
+          radius: 11px
+          fontSize: 14px
+          fontWeight: 600
+        position:
+          x: 32
+          y: 330
+        size:
+          width: 140
+          height: 44
+      - id: dialog-submit
+        src: materials/button.stml
+        attributes:
+          text: Add funds
+          color: "var(--theme-on-accent)"
+          background: "var(--theme-accent)"
+          borderColor: "var(--theme-accent)"
+          radius: 11px
+          fontSize: 14px
+          fontWeight: 700
+        position:
+          x: 248
+          y: 330
+        size:
+          width: 220
+          height: 44
+  - id: error-panel
+    type: group
+    position:
+      x: 430
+      y: 18
+    size:
+      width: 420
+      height: 100
+    visible: false
+    layer: base
+    children:
+      - id: error-surface
+        src: materials/surface.stml
+        attributes:
+          background: "var(--theme-error-background)"
+          borderColor: "var(--theme-error-border)"
+          radius: 14px
+          shadow: "var(--theme-shadow-dialog)"
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 420
+          height: 100
+      - id: error-icon
+        src: materials/label.stml
+        attributes:
+          text: "!"
+          color: "var(--theme-error-foreground)"
+          fontSize: 18px
+          fontWeight: 700
+          textAlign: center
+        position:
+          x: 16
+          y: 25
+        size:
+          width: 28
+          height: 34
+      - id: error-title
+        src: materials/label.stml
+        attributes:
+          text: Could not complete request
+          color: "var(--theme-error-foreground)"
+          fontSize: 16px
+          fontWeight: 700
+        position:
+          x: 52
+          y: 12
+        size:
+          width: 320
+          height: 28
+      - id: error-description
+        src: materials/label.stml
+        attributes:
+          text: We couldn't confirm that save. Refreshing your account data.
+          color: "var(--theme-error-muted)"
+          fontSize: 13px
+        position:
+          x: 52
+          y: 39
+        size:
+          width: 348
+          height: 48
+      - id: error-dismiss
+        src: materials/button.stml
+        attributes:
+          text: x
+          color: "var(--theme-error-foreground)"
+          background: transparent
+          borderColor: transparent
+          radius: 6px
+          fontSize: 13px
+          fontWeight: 700
+        position:
+          x: 382
+          y: 10
+        size:
+          width: 26
+          height: 26
+preview-states:
+  - id: default
+    name: Parent view
+  - id: son-view
+    name: Child view
+    description: Read-only account view with the balance and shared transaction history.
+    placements:
+      parent-role-chip:
+        visible: false
+      balance-title:
+        attributes:
+          text: Your allowance
+      parent-add:
+        visible: false
+      parent-withdraw:
+        visible: false
+      edit-transaction-allowance:
+        visible: false
+      edit-transaction-art-supplies:
+        visible: false
+      edit-transaction-chore:
+        visible: false
+      edit-transaction-book-fair:
+        visible: false
+      child-read-only-note:
+        visible: true
+  - id: add-money-open
+    name: Add money
+    description: Parent's add-money dialog shown over the account dashboard.
+    placements:
+      modal-overlay:
+        visible: true
+      dialog-panel:
+        visible: true
+      dialog-title:
+        attributes:
+          text: Add money
+      dialog-description:
+        attributes:
+          text: Add funds to the allowance account.
+      dialog-submit:
+        attributes:
+          text: Add funds
+  - id: withdraw-money-open
+    name: Withdraw money
+    description: Parent's withdrawal dialog shown over the account dashboard.
+    placements:
+      modal-overlay:
+        visible: true
+      dialog-panel:
+        visible: true
+      dialog-title:
+        attributes:
+          text: Take money out
+      dialog-description:
+        attributes:
+          text: Record a withdrawal from the allowance account.
+      dialog-submit:
+        attributes:
+          text: Record withdrawal
+  - id: edit-transaction-open
+    name: Edit transaction
+    description: Parent edits an existing transaction's signed amount and note.
+    placements:
+      modal-overlay:
+        visible: true
+      dialog-panel:
+        visible: true
+      dialog-title:
+        attributes:
+          text: Edit transaction
+      dialog-description:
+        attributes:
+          text: The amount's sign determines the transaction type.
+      dialog-amount-field:
+        attributes:
+          prefix: ""
+          hint: "-$12.50"
+      dialog-amount-label:
+        attributes:
+          text: Amount (+ deposit, - withdrawal)
+      dialog-notes-field:
+        attributes:
+          hint: Art supplies
+          color: "var(--theme-ink-secondary)"
+      dialog-submit:
+        attributes:
+          text: Save changes
+  - id: save-error
+    name: Save error
+    description: A brief red notification appears after a backend save fails and can be dismissed early.
+    placements:
+      error-panel:
+        visible: true
+      error-title:
+        attributes:
+          text: Could not save changes
+      error-description:
+        attributes:
+          text: We couldn't confirm that save. Refreshing your account data.
+  - id: parent-load-error
+    name: Parent load error
+    description: A persistent red notification appears when the backend cannot load the parent's account data.
+    placements:
+      balance-card:
+        visible: false
+      activity-card:
+        visible: false
+      page-footnote:
+        visible: false
+      error-panel:
+        visible: true
+      error-dismiss:
+        visible: false
+      error-title:
+        attributes:
+          text: Could not load the account
+      error-description:
+        attributes:
+          text: Your account data is unavailable. Refresh this page to try again.
+  - id: child-load-error
+    name: Child load error
+    description: A persistent red notification appears when the backend cannot load the child's account data.
+    placements:
+      balance-card:
+        visible: false
+      activity-card:
+        visible: false
+      page-footnote:
+        visible: false
+      parent-role-chip:
+        visible: false
+      parent-add:
+        visible: false
+      parent-withdraw:
+        visible: false
+      edit-transaction-allowance:
+        visible: false
+      edit-transaction-art-supplies:
+        visible: false
+      edit-transaction-chore:
+        visible: false
+      edit-transaction-book-fair:
+        visible: false
+      child-read-only-note:
+        visible: false
+      error-panel:
+        visible: true
+      error-dismiss:
+        visible: false
+      error-title:
+        attributes:
+          text: Could not load the account
+      error-description:
+        attributes:
+          text: Your allowance and activity are unavailable. Refresh this page to try again.
+  - id: parent-empty-account
+    name: Parent empty account
+    description: Parent view with a zero balance and no transaction history.
+    placements:
+      account-balance:
+        attributes:
+          text: "$0.00"
+      transaction-allowance:
+        visible: false
+      transaction-allowance-date:
+        visible: false
+      transaction-allowance-amount:
+        visible: false
+      edit-transaction-allowance:
+        visible: false
+      activity-rule-one:
+        visible: false
+      transaction-art-supplies:
+        visible: false
+      transaction-art-supplies-date:
+        visible: false
+      transaction-art-supplies-amount:
+        visible: false
+      edit-transaction-art-supplies:
+        visible: false
+      activity-rule-two:
+        visible: false
+      transaction-chore:
+        visible: false
+      transaction-chore-date:
+        visible: false
+      transaction-chore-amount:
+        visible: false
+      edit-transaction-chore:
+        visible: false
+      activity-rule-three:
+        visible: false
+      transaction-book-fair:
+        visible: false
+      transaction-book-fair-date:
+        visible: false
+      transaction-book-fair-amount:
+        visible: false
+      edit-transaction-book-fair:
+        visible: false
+      activity-footnote:
+        attributes:
+          text: No transactions yet.
+      page-footnote:
+        visible: false
+  - id: child-empty-account
+    name: Child empty account
+    description: Child view with a zero balance and no transaction history.
+    placements:
+      parent-role-chip:
+        visible: false
+      balance-title:
+        attributes:
+          text: Your allowance
+      account-balance:
+        attributes:
+          text: "$0.00"
+      parent-add:
+        visible: false
+      parent-withdraw:
+        visible: false
+      child-read-only-note:
+        visible: true
+      edit-transaction-allowance:
+        visible: false
+      edit-transaction-art-supplies:
+        visible: false
+      edit-transaction-chore:
+        visible: false
+      edit-transaction-book-fair:
+        visible: false
+      transaction-allowance:
+        visible: false
+      transaction-allowance-date:
+        visible: false
+      transaction-allowance-amount:
+        visible: false
+      activity-rule-one:
+        visible: false
+      transaction-art-supplies:
+        visible: false
+      transaction-art-supplies-date:
+        visible: false
+      transaction-art-supplies-amount:
+        visible: false
+      activity-rule-two:
+        visible: false
+      transaction-chore:
+        visible: false
+      transaction-chore-date:
+        visible: false
+      transaction-chore-amount:
+        visible: false
+      activity-rule-three:
+        visible: false
+      transaction-book-fair:
+        visible: false
+      transaction-book-fair-date:
+        visible: false
+      transaction-book-fair-amount:
+        visible: false
+      activity-footnote:
+        attributes:
+          text: No transactions yet.
+      page-footnote:
+        visible: false
+  - id: parent-negative-balance
+    name: Parent negative balance
+    description: Parent view showing a balance below zero after a withdrawal.
+    placements:
+      account-balance:
+        attributes:
+          text: "-$12.50"
+  - id: child-negative-balance
+    name: Child negative balance
+    description: Child view showing a balance below zero with the shared transaction history.
+    placements:
+      parent-role-chip:
+        visible: false
+      balance-title:
+        attributes:
+          text: Your allowance
+      account-balance:
+        attributes:
+          text: "-$12.50"
+      parent-add:
+        visible: false
+      parent-withdraw:
+        visible: false
+      edit-transaction-allowance:
+        visible: false
+      edit-transaction-art-supplies:
+        visible: false
+      edit-transaction-chore:
+        visible: false
+      edit-transaction-book-fair:
+        visible: false
+      child-read-only-note:
+        visible: true

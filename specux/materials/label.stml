@@ -1,0 +1,28 @@
+---
+id: label
+name: Label
+description: A styled text label for headings, descriptions, and values.
+type: label
+attributes:
+  text:
+    type: string
+    default: Label
+    overridable: true
+  color:
+    type: string
+    default: "var(--theme-ink)"
+    overridable: true
+  fontSize:
+    type: string
+    default: 16px
+    overridable: true
+  fontWeight:
+    type: number
+    default: 400
+    overridable: true
+  textAlign:
+    type: string
+    default: left
+    overridable: true
+---
+<div style="display:flex;align-items:center;width:100%;height:100%;box-sizing:border-box;color:${attributes.color};font-family:Inter,Arial,sans-serif;font-size:${attributes.fontSize};font-weight:${attributes.fontWeight};text-align:${attributes.textAlign};line-height:1.3;">${attributes.text}</div>

@@ -1,0 +1,7 @@
+name: Acorn Allowance
+description: A shared allowance account with parent controls and a read-only child view.
+specux: 0.1.0-SNAPSHOT
+screens:
+  - id: home
+    file: screens/home/screen.yml
+theme: theme.yml

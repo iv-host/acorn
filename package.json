@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "specux-editor": "github:specux-ivcode-org/specux-studio#main"
+  }
+}

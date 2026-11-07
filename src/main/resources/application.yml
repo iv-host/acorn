@@ -1,0 +1,20 @@
+allowance:
+  storage:
+    file: ${ALLOWANCE_DATA_FILE:./data/allowance-ledger.json}
+  security:
+    issuer-uri: ${ALLOWANCE_OIDC_ISSUER_URI:http://localhost:8180/realms/allowance}
+    jwk-set-uri: ${ALLOWANCE_OIDC_JWK_SET_URI:http://localhost:8180/realms/allowance/protocol/openid-connect/certs}
+    audience: ${ALLOWANCE_OIDC_AUDIENCE:allowance-api}
+    roles-claim: ${ALLOWANCE_OIDC_ROLES_CLAIM:realm_access.roles}
+    parent-role: ${ALLOWANCE_OIDC_PARENT_ROLE:parent}
+    child-role: ${ALLOWANCE_OIDC_CHILD_ROLE:child}
+
+server:
+  error:
+    include-message: never
+
+spring:
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+      fail-on-unknown-properties: true

@@ -1,0 +1,36 @@
+---
+id: button
+name: Button
+description: A visual-only button treatment for action labels.
+type: button
+attributes:
+  text:
+    type: string
+    default: Button
+    overridable: true
+  color:
+    type: string
+    default: "var(--theme-on-accent)"
+    overridable: true
+  background:
+    type: string
+    default: "var(--theme-accent)"
+    overridable: true
+  borderColor:
+    type: string
+    default: transparent
+    overridable: true
+  radius:
+    type: string
+    default: 12px
+    overridable: true
+  fontSize:
+    type: string
+    default: 15px
+    overridable: true
+  fontWeight:
+    type: number
+    default: 600
+    overridable: true
+---
+<div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;color:${attributes.color};background:${attributes.background};border:1px solid ${attributes.borderColor};border-radius:${attributes.radius};font-family:Inter,Arial,sans-serif;font-size:${attributes.fontSize};font-weight:${attributes.fontWeight};line-height:1;">${attributes.text}</div>

@@ -1,0 +1,24 @@
+---
+id: surface
+name: Surface
+description: A configurable background panel for cards and page regions.
+type: surface
+attributes:
+  background:
+    type: string
+    default: "var(--theme-surface)"
+    overridable: true
+  borderColor:
+    type: string
+    default: transparent
+    overridable: true
+  radius:
+    type: string
+    default: 16px
+    overridable: true
+  shadow:
+    type: string
+    default: none
+    overridable: true
+---
+<div style="width:100%;height:100%;box-sizing:border-box;background:${attributes.background};border:1px solid ${attributes.borderColor};border-radius:${attributes.radius};box-shadow:${attributes.shadow};"></div>

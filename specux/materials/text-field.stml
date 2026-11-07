@@ -1,0 +1,16 @@
+---
+id: text-field
+name: Text field
+description: A visual amount-entry field for account adjustments.
+type: text-field
+attributes:
+  prefix:
+    type: string
+    default: "$"
+    overridable: true
+  hint:
+    type: string
+    default: "0.00"
+    overridable: true
+---
+<div style="display:flex;align-items:center;gap:10px;width:100%;height:100%;box-sizing:border-box;padding:0 16px;background:var(--theme-surface);border:1px solid var(--theme-field-border);border-radius:11px;color:var(--theme-ink);font-family:Inter,Arial,sans-serif;font-size:17px;font-weight:600;"><span>${attributes.prefix}</span><span style="color:var(--theme-placeholder);font-weight:400;">${attributes.hint}</span></div>

@@ -1,0 +1,50 @@
+---
+Parent manages allowance changes from the account dashboard. Appearance follows the system preference; there is no in-app theme control.
+The linked behavior spec defines permissions and transaction-recording requirements.
+---
+flowchart TD
+    parentStart(["Parent"]) --> openAccount["Open account"]
+    openAccount --> loadAccount["Request persisted balance and activity"]
+    loadAccount -->|Has transactions, non-negative balance| parentDashboard["View account dashboard"]
+    loadAccount -->|No transactions| parentEmptyAccount["View empty account ($0.00)"]
+    loadAccount -->|Negative balance| parentNegativeBalance["View account with negative balance"]
+    loadAccount -->|Failure| loadError["Show persistent load error"]
+    loadError -->|Refresh page| openAccount
+    parentDashboard -->|Add money| addDialog["Enter amount and required note"]
+    parentDashboard -->|Withdraw| withdrawDialog["Enter withdrawal amount and required note"]
+    parentDashboard -->|Edit transaction| editDialog["Edit signed amount and required note"]
+    addDialog -->|Cancel| parentDashboard
+    addDialog -->|Confirm| depositRequest["Send deposit request to backend"]
+    depositRequest -->|Success| refreshAfterSave["Request latest persisted balance and activity"]
+    depositRequest -->|Failure| depositError["Show deposit save-error toast"]
+    withdrawDialog -->|Cancel| parentDashboard
+    withdrawDialog -->|Confirm| withdrawalRequest["Send withdrawal request to backend"]
+    withdrawalRequest -->|Success| refreshAfterSave
+    withdrawalRequest -->|Failure| withdrawalError["Show withdrawal save-error toast"]
+    editDialog -->|Cancel| parentDashboard
+    editDialog -->|Save changes| editRequest["Send transaction update request to backend"]
+    editRequest -->|Success| refreshAfterSave
+    editRequest -->|Failure| editError["Show transaction edit save-error toast"]
+    depositError --> refreshAfterSave
+    withdrawalError --> refreshAfterSave
+    editError --> refreshAfterSave
+    refreshAfterSave -->|Has transactions, non-negative balance| parentDashboard
+    refreshAfterSave -->|No transactions| parentEmptyAccount
+    refreshAfterSave -->|Negative balance| parentNegativeBalance
+    refreshAfterSave -->|Failure| loadError
+    parentEmptyAccount -->|Add money| addDialog
+    parentEmptyAccount -->|Withdraw| withdrawDialog
+    parentNegativeBalance -->|Add money| addDialog
+    parentNegativeBalance -->|Withdraw| withdrawDialog
+    parentNegativeBalance -->|Edit transaction| editDialog
+    click parentDashboard href "specux://screen/home/screen.yml"
+    click parentEmptyAccount href "specux://screen/home/screen.yml?state=parent-empty-account"
+    click parentNegativeBalance href "specux://screen/home/screen.yml?state=parent-negative-balance"
+    click addDialog href "specux://screen/home/screen.yml?state=add-money-open"
+    click withdrawDialog href "specux://screen/home/screen.yml?state=withdraw-money-open"
+    click editDialog href "specux://screen/home/screen.yml?state=edit-transaction-open"
+    click refreshAfterSave href "specux://screen/home/screen.yml?placement=activity-card"
+    click loadError href "specux://screen/home/screen.yml?state=parent-load-error"
+    click depositError href "specux://screen/home/screen.yml?state=save-error"
+    click withdrawalError href "specux://screen/home/screen.yml?state=save-error"
+    click editError href "specux://screen/home/screen.yml?state=save-error"

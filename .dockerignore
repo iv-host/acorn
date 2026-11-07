@@ -1,0 +1,12 @@
+.git
+.github
+.agents
+openspec
+specux
+target
+build
+.gradle
+node_modules
+frontend/node_modules
+data
+*.log
