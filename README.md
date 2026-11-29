@@ -34,6 +34,22 @@ The ledger is stored in the Compose `allowance-data` named volume and survives c
 docker compose logs -f app keycloak
 ```
 
+## Build the standalone Docker image
+
+To build only the application image, without starting Docker Compose or Keycloak:
+
+```powershell
+.\install-image.ps1
+```
+
+This installs the image locally as `acorn:latest`.
+
+On Unix-like systems:
+
+```sh
+./install-image.sh
+```
+
 ## Build and run the JAR
 
 ```powershell
