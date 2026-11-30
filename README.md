@@ -58,12 +58,16 @@ $env:ALLOWANCE_DATA_FILE = "$PWD\data\allowance-ledger.json"
 $env:ALLOWANCE_OIDC_ISSUER_URI = "http://localhost:8180/realms/allowance"
 $env:ALLOWANCE_OIDC_JWK_SET_URI = "http://localhost:8180/realms/allowance/protocol/openid-connect/certs"
 $env:ALLOWANCE_OIDC_AUDIENCE = "allowance-api"
+$env:ALLOWANCE_OIDC_CLIENT_ID = "allowance-web"
+$env:ALLOWANCE_OIDC_ROLES_CLAIM = "realm_access.roles"
+$env:ALLOWANCE_OIDC_PARENT_ROLE = "parent"
+$env:ALLOWANCE_OIDC_CHILD_ROLE = "child"
 java -jar build\libs\allowance-1.0.0.jar
 ```
 
 Open `http://localhost:8080`. The first API read creates an empty account file if none exists. The ledger is written by atomic replacement; keep its parent directory private to the service identity and back it up separately from the JAR.
 
-For production, provide a trusted OIDC issuer, JWK Set URI, and audience through the environment and configure its tokens with trusted parent and child role claims. The API authorizes reads for either role and mutations only for the parent role; custom allowance scopes are not used. The backend role claim path and role names can be set with `ALLOWANCE_OIDC_ROLES_CLAIM`, `ALLOWANCE_OIDC_PARENT_ROLE`, and `ALLOWANCE_OIDC_CHILD_ROLE`; the frontend has matching `VITE_OIDC_ROLES_CLAIM`, `VITE_OIDC_PARENT_ROLE`, and `VITE_OIDC_CHILD_ROLE` settings. The Keycloak realm in this repository is not production configuration.
+For production, supply `ALLOWANCE_OIDC_ISSUER_URI`, `ALLOWANCE_OIDC_JWK_SET_URI`, `ALLOWANCE_OIDC_AUDIENCE`, `ALLOWANCE_OIDC_CLIENT_ID`, `ALLOWANCE_OIDC_ROLES_CLAIM`, `ALLOWANCE_OIDC_PARENT_ROLE`, and `ALLOWANCE_OIDC_CHILD_ROLE` to the running container. The frontend fetches issuer, client ID, and role mapping from the Spring Boot `/runtime-config` endpoint at startup, so the same image can be deployed with different identity providers without rebuilding it. These values have no built-in local defaults; startup fails if they are missing, and invalid frontend OIDC settings are rejected. The API authorizes reads for either configured role and mutations only for the parent role; custom allowance scopes are not used. The Keycloak realm in this repository is not production configuration.
 
 ## Ledger backup and restore
 
@@ -100,7 +104,7 @@ npm run dev
 Pop-Location
 ```
 
-Open `http://localhost:5173`. Vite proxies `/v1` API requests to the Spring Boot server. To use another identity provider, set `VITE_OIDC_AUTHORITY` and `VITE_OIDC_CLIENT_ID` before starting Vite.
+Open `http://localhost:5173`. Vite proxies `/v1` and `/runtime-config` requests to the Spring Boot server. Set the required `ALLOWANCE_OIDC_*` environment variables before starting Spring Boot; the frontend development server reads the same runtime configuration as the packaged application.
 
 ## Tests
 

@@ -1,22 +1,27 @@
 import { UserManager, WebStorageStateStore } from 'oidc-client-ts';
 
-const authority = import.meta.env.VITE_OIDC_AUTHORITY || 'http://localhost:8180/realms/allowance';
-const clientId = import.meta.env.VITE_OIDC_CLIENT_ID || 'allowance-web';
-const rolesClaim = import.meta.env.VITE_OIDC_ROLES_CLAIM || 'realm_access.roles';
-const parentRole = import.meta.env.VITE_OIDC_PARENT_ROLE || 'parent';
-const childRole = import.meta.env.VITE_OIDC_CHILD_ROLE || 'child';
-const redirectUri = `${window.location.origin}/auth/callback`;
+export let userManager;
 
-export const userManager = new UserManager({
-  authority,
-  client_id: clientId,
-  redirect_uri: redirectUri,
-  post_logout_redirect_uri: window.location.origin,
-  response_type: 'code',
-  scope: 'openid',
-  userStore: new WebStorageStateStore({ store: window.sessionStorage }),
-  loadUserInfo: false,
-});
+let rolesClaim;
+let parentRole;
+let childRole;
+
+export function configureAuth(config) {
+  rolesClaim = config.rolesClaim;
+  parentRole = config.parentRole;
+  childRole = config.childRole;
+
+  userManager = new UserManager({
+    authority: config.authority,
+    client_id: config.clientId,
+    redirect_uri: `${window.location.origin}/auth/callback`,
+    post_logout_redirect_uri: window.location.origin,
+    response_type: 'code',
+    scope: 'openid',
+    userStore: new WebStorageStateStore({ store: window.sessionStorage }),
+    loadUserInfo: false,
+  });
+}
 
 export function signIn() {
   return userManager.signinRedirect({ scope: 'openid' });
@@ -36,6 +41,8 @@ export function hasAllowanceRole(user) {
 }
 
 function rolesFor(user) {
+  if (!rolesClaim) throw new Error('OIDC runtime configuration has not been loaded.');
+
   const idTokenRoles = claimValue(user?.profile, rolesClaim);
   if (Array.isArray(idTokenRoles)) return idTokenRoles;
 

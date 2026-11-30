@@ -8,6 +8,8 @@ import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
@@ -35,7 +37,11 @@ import org.springframework.test.web.servlet.MockMvc;
 @org.springframework.test.context.TestPropertySource(properties = {
         "allowance.security.issuer-uri=http://localhost:8180/realms/allowance",
         "allowance.security.jwk-set-uri=http://localhost:8180/realms/allowance/protocol/openid-connect/certs",
-        "allowance.security.audience=allowance-api"
+        "allowance.security.audience=allowance-api",
+        "allowance.security.client-id=allowance-web",
+        "allowance.security.roles-claim=realm_access.roles",
+        "allowance.security.parent-role=parent",
+        "allowance.security.child-role=child"
 })
 class AllowanceControllerSecurityTest {
     @Autowired
@@ -74,6 +80,18 @@ class AllowanceControllerSecurityTest {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("forward:/index.html"));
+    }
+
+    @Test
+    void servesRuntimeOidcConfigWithoutCachingIt() throws Exception {
+        mockMvc.perform(get("/runtime-config"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.authority").value("http://localhost:8180/realms/allowance"))
+                .andExpect(jsonPath("$.clientId").value("allowance-web"))
+                .andExpect(jsonPath("$.rolesClaim").value("realm_access.roles"))
+                .andExpect(jsonPath("$.parentRole").value("parent"))
+                .andExpect(jsonPath("$.childRole").value("child"));
     }
 
     @Test

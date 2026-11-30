@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App, { AccountDashboard } from './App.jsx';
 import { formatUsd, parseUsdAmount } from './api.js';
+import { configureAuth } from './auth.js';
 
 const authMocks = vi.hoisted(() => ({
   userManager: {
@@ -43,6 +44,13 @@ const account = {
 beforeEach(() => {
   vi.clearAllMocks();
   window.history.replaceState({}, document.title, '/');
+  configureAuth({
+    authority: 'https://identity.example.test/realms/acorn',
+    clientId: 'acorn',
+    rolesClaim: 'realm_access.roles',
+    parentRole: 'parent',
+    childRole: 'child',
+  });
 });
 
 describe('USD amount helpers', () => {

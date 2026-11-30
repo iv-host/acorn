@@ -36,9 +36,9 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             ObjectMapper objectMapper,
-            @Value("${allowance.security.roles-claim:realm_access.roles}") String rolesClaim,
-            @Value("${allowance.security.parent-role:parent}") String parentRole,
-            @Value("${allowance.security.child-role:child}") String childRole) throws Exception {
+            @Value("${allowance.security.roles-claim}") String rolesClaim,
+            @Value("${allowance.security.parent-role}") String parentRole,
+            @Value("${allowance.security.child-role}") String childRole) throws Exception {
         AuthenticationEntryPoint entryPoint = (request, response, exception) ->
                 writeError(response, objectMapper, 401, "unauthenticated", "Authentication is required.");
         AccessDeniedHandler deniedHandler = (request, response, exception) ->

@@ -10,6 +10,7 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      '/runtime-config': 'http://localhost:8080',
       '/v1': 'http://localhost:8080',
     },
   },

@@ -2,12 +2,13 @@ allowance:
   storage:
     file: ${ALLOWANCE_DATA_FILE:./data/allowance-ledger.json}
   security:
-    issuer-uri: ${ALLOWANCE_OIDC_ISSUER_URI:http://localhost:8180/realms/allowance}
-    jwk-set-uri: ${ALLOWANCE_OIDC_JWK_SET_URI:http://localhost:8180/realms/allowance/protocol/openid-connect/certs}
-    audience: ${ALLOWANCE_OIDC_AUDIENCE:allowance-api}
-    roles-claim: ${ALLOWANCE_OIDC_ROLES_CLAIM:realm_access.roles}
-    parent-role: ${ALLOWANCE_OIDC_PARENT_ROLE:parent}
-    child-role: ${ALLOWANCE_OIDC_CHILD_ROLE:child}
+    issuer-uri: ${ALLOWANCE_OIDC_ISSUER_URI}
+    jwk-set-uri: ${ALLOWANCE_OIDC_JWK_SET_URI}
+    audience: ${ALLOWANCE_OIDC_AUDIENCE}
+    client-id: ${ALLOWANCE_OIDC_CLIENT_ID}
+    roles-claim: ${ALLOWANCE_OIDC_ROLES_CLAIM}
+    parent-role: ${ALLOWANCE_OIDC_PARENT_ROLE}
+    child-role: ${ALLOWANCE_OIDC_CHILD_ROLE}
 
 server:
   error:

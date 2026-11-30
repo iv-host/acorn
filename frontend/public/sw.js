@@ -23,7 +23,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url);
-  if (event.request.method !== 'GET' || requestUrl.origin !== self.location.origin || requestUrl.pathname.startsWith('/v1/')) {
+  if (event.request.method !== 'GET'
+      || requestUrl.origin !== self.location.origin
+      || requestUrl.pathname === '/runtime-config'
+      || requestUrl.pathname.startsWith('/v1/')
+      || event.request.cache === 'no-store') {
     return;
   }
 
